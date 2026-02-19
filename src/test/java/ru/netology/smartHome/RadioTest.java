@@ -66,33 +66,68 @@ public class RadioTest {
     }
 
     @Test
-    public void shouldSwitchNextNumberStation() {
+    public void shouldSwitchToNextNumberStation() {
         Radio radio = new Radio();
 
         radio.setCurrentNumberStation(2);
-        radio.switchNextFrequency();
+        radio.next();
 
         int expected = 3;
         int actual = radio.getCurrentNumberStation();
-        System.out.println(radio.currentNumberStation);
 
         Assertions.assertEquals(expected, actual);
     }
 
     @Test
-    public void shouldSwitchPrevNumberStation() {
+    public void shouldSwitchToPrevNumberStation() {
         Radio radio = new Radio();
 
         radio.setCurrentNumberStation(2);
-        radio.switchPreviousFrequency();
+        radio.prev();
 
         int expected = 1;
         int actual = radio.getCurrentNumberStation();
-        System.out.println("prev: " + radio.currentNumberStation);
 
         Assertions.assertEquals(expected, actual);
     }
 
+    @Test
+    public void shouldNotSwitchNumberStationAboveMax() {
+        Radio radio = new Radio();
+
+        radio.setCurrentNumberStation(9);
+        radio.next();
+
+        int expected = 0;
+        int actual = radio.getCurrentNumberStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldNotSwitchNumberStationUnderMin() {
+        Radio radio = new Radio();
+
+        radio.setCurrentNumberStation(0);
+        radio.prev();
+
+        int expected = 9;
+        int actual = radio.getCurrentNumberStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSetVolume() {
+        Radio radio = new Radio();
+
+        radio.setCurrentVolume(59);
+
+        int expected = 59;
+        int actual = radio.getCurrentVolume();
+
+        Assertions.assertEquals(expected, actual);
+    }
 
     @Test
     public void shouldSetToMaxVolume() {
@@ -101,6 +136,94 @@ public class RadioTest {
         radio.setCurrentVolume(100);
 
         int expected = 100;
+        int actual = radio.getCurrentVolume();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSetToMinVolume() {
+        Radio radio = new Radio();
+
+        radio.setCurrentVolume(0);
+
+        int expected = 0;
+        int actual = radio.getCurrentVolume();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldNotSetAboveMaxVolume() {
+        Radio radio = new Radio();
+
+        radio.setCurrentVolume(105);
+
+        int expected = 100;
+        int actual = radio.getCurrentVolume();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldNotSetUnderMinVolume() {
+        Radio radio = new Radio();
+
+        radio.setCurrentVolume(-3);
+
+        int expected = 0;
+        int actual = radio.getCurrentVolume();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldIncreaseVolume() {
+        Radio radio = new Radio();
+
+        radio.setCurrentVolume(49);
+        radio.increaseVolume();
+
+        int expected = 50;
+        int actual = radio.getCurrentVolume();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldDecreaseVolume() {
+        Radio radio = new Radio();
+
+        radio.setCurrentVolume(67);
+        radio.decreaseVolume();
+
+        int expected = 66;
+        int actual = radio.getCurrentVolume();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldNotIncreaseVolumeAboveMax() {
+        Radio radio = new Radio();
+
+        radio.setCurrentVolume(100);
+        radio.increaseVolume();
+
+        int expected = 100;
+        int actual = radio.getCurrentVolume();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldNotDecreaseVolumeUnderMin() {
+        Radio radio = new Radio();
+
+        radio.setCurrentVolume(0);
+        radio.decreaseVolume();
+
+        int expected = 0;
         int actual = radio.getCurrentVolume();
 
         Assertions.assertEquals(expected, actual);
