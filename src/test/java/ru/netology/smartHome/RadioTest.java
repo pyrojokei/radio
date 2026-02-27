@@ -2,6 +2,8 @@ package ru.netology.smartHome;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvFileSource;
 
 public class RadioTest {
 
@@ -47,7 +49,7 @@ public class RadioTest {
 
         radio.setCurrentNumberStation(-1);
 
-        int expected = 9;
+        int expected = 0;
         int actual = radio.getCurrentNumberStation();
 
         Assertions.assertEquals(expected, actual);
@@ -115,6 +117,16 @@ public class RadioTest {
         int actual = radio.getCurrentNumberStation();
 
         Assertions.assertEquals(expected, actual);
+    }
+
+    @ParameterizedTest
+    @CsvFileSource(resources = "/radioNumberStations")
+    public void boundaryValueAnalysisOfStations(int size, int stationToSet, int expected) {
+        Radio radio = new Radio();
+
+        radio.setCurrentNumberStation(stationToSet);
+
+        Assertions.assertEquals(expected, radio.getCurrentNumberStation());
     }
 
     @Test
@@ -227,5 +239,25 @@ public class RadioTest {
         int actual = radio.getCurrentVolume();
 
         Assertions.assertEquals(expected, actual);
+    }
+
+    @ParameterizedTest
+    @CsvFileSource(resources = "/volume")
+    public void boundaryValueAnalysisOfVolume(int volumeToSet, int expected) {
+        Radio radio = new Radio();
+
+        radio.setCurrentVolume(volumeToSet);
+
+        Assertions.assertEquals(expected, radio.getCurrentVolume());
+    }
+
+    @Test
+    public void shouldInitWithStationsCount() {
+        Radio radio = new Radio(20);
+
+        radio.setCurrentNumberStation(17);
+        int expected = 17;
+
+        Assertions.assertEquals(expected, radio.getCurrentNumberStation());
     }
 }

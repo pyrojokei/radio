@@ -1,9 +1,16 @@
 package ru.netology.smartHome;
 
 public class Radio {
-
+    private int stationsCount = 10;
     private int currentNumberStation;
     private int currentVolume;
+
+    public Radio() {
+    }
+
+    public Radio(int stationsCount) {
+        this.stationsCount = stationsCount;
+    }
 
     public int getCurrentNumberStation() {
         return currentNumberStation;
@@ -11,10 +18,9 @@ public class Radio {
 
     public void setCurrentNumberStation(int newCurrentNumberStation) {
         if (newCurrentNumberStation < 0) {
-            currentNumberStation = 9;
             return;
         }
-        if (newCurrentNumberStation > 9) {
+        if (newCurrentNumberStation > stationsCount - 1) {
             return;
         }
         currentNumberStation = newCurrentNumberStation;
@@ -36,7 +42,7 @@ public class Radio {
     }
 
     public void next() {
-        if (currentNumberStation == 9) {
+        if (currentNumberStation == stationsCount - 1) {
             currentNumberStation = 0;
         } else {
             currentNumberStation++;
@@ -45,7 +51,7 @@ public class Radio {
 
     public void prev() {
         if (currentNumberStation == 0) {
-            currentNumberStation = 9;
+            currentNumberStation = stationsCount - 1;
         } else {
             currentNumberStation--;
         }
